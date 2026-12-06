@@ -1,52 +1,6 @@
 #include <Arduino.h>
 
 /*
-const int button = 21;
-const int led = 18;
-int pushButtonCounter = 0;
-int ButtonState = LOW;
-int LedState = LOW;
-int lastReading = LOW;
-
-
-
-unsigned long lastDebounceTime = 0;
-const unsigned long debounceDelay = 30;
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(button, INPUT_PULLDOWN);
-  pinMode(led, OUTPUT);
-  digitalWrite(led, LedState);
-}
-
-void loop() {
-  unsigned long currentTime = millis();
-  int reading = digitalRead(button);
-
-  if (reading != lastReading) {
-    lastDebounceTime = currentTime;
-  }
-
-  if (currentTime - lastDebounceTime >= debounceDelay) {
-    if (reading != ButtonState) {
-      ButtonState = reading;
-
-      if (ButtonState == HIGH) {
-        LedState = !LedState;
-        digitalWrite(led, LedState);
-        pushButtonCounter++;
-        Serial.println("Button pressed");
-        Serial.println(pushButtonCounter);
-      }
-    }
-  }
-
-  lastReading = reading;
-}
-*/
-
-/*
  * Homework #4 - Smart Lamp Controller
  *
  * Cablaj:
