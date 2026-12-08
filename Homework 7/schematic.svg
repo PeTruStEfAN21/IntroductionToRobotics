@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 960" font-family="Consolas, monospace" font-size="14">
+  <rect width="1060" height="960" fill="#ffffff"/>
+  <text x="530" y="32" text-anchor="middle" font-size="20" font-weight="bold">Homework 7 - SPIKE! (ESP32 + LCD 16x2 + MPU6050 + HC-SR04 + LDR + joystick + buzzer)</text>
+
+  <!-- Legend -->
+  <g font-size="12">
+    <line x1="40" y1="52" x2="70" y2="52" stroke="#c00" stroke-width="3"/><text x="76" y="56">5V / 3V3</text>
+    <line x1="160" y1="52" x2="190" y2="52" stroke="#000" stroke-width="3"/><text x="196" y="56">GND</text>
+    <line x1="250" y1="52" x2="280" y2="52" stroke="#06c" stroke-width="3"/><text x="286" y="56">digital</text>
+    <line x1="360" y1="52" x2="390" y2="52" stroke="#090" stroke-width="3"/><text x="396" y="56">I2C</text>
+    <line x1="440" y1="52" x2="470" y2="52" stroke="#e68a00" stroke-width="3"/><text x="476" y="56">analog</text>
+    <line x1="550" y1="52" x2="580" y2="52" stroke="#909" stroke-width="3"/><text x="586" y="56">PWM</text>
+  </g>
+
+  <!-- ESP32 -->
+  <rect x="40" y="75" width="200" height="860" rx="8" fill="#e8eef7" stroke="#223" stroke-width="2"/>
+  <text x="140" y="105" text-anchor="middle" font-size="18" font-weight="bold">ESP32 DevKit</text>
+  <g font-weight="bold" text-anchor="end">
+    <text x="230" y="145">GPIO23</text>
+    <text x="230" y="175">GPIO22</text>
+    <text x="230" y="205">GPIO21</text>
+    <text x="230" y="235">GPIO19</text>
+    <text x="230" y="265">GPIO18</text>
+    <text x="230" y="295">GPIO17</text>
+    <text x="230" y="395">GPIO25</text>
+    <text x="230" y="425">GPIO26</text>
+    <text x="230" y="525">GPIO14</text>
+    <text x="230" y="555">GPIO27</text>
+    <text x="230" y="665">GPIO34</text>
+    <text x="230" y="765">GPIO35</text>
+    <text x="230" y="795">GPIO32</text>
+    <text x="230" y="885">GPIO13</text>
+  </g>
+  <g font-weight="bold" text-anchor="start" fill="#c00">
+    <text x="55" y="870">VIN = 5V (USB)</text>
+    <text x="55" y="895">3V3</text>
+  </g>
+  <text x="55" y="920" font-weight="bold">GND</text>
+
+  <!-- LCD -->
+  <rect x="470" y="110" width="230" height="210" rx="8" fill="#dff0d8" stroke="#223" stroke-width="2"/>
+  <text x="635" y="205" text-anchor="middle" font-size="16" font-weight="bold">LCD 16x2</text>
+  <text x="635" y="227" text-anchor="middle" font-size="13">HD44780</text>
+  <text x="635" y="245" text-anchor="middle" font-size="13">4-bit</text>
+  <g font-weight="bold">
+    <text x="480" y="145">RS (4)</text>
+    <text x="480" y="175">E  (6)</text>
+    <text x="480" y="205">D4 (11)</text>
+    <text x="480" y="235">D5 (12)</text>
+    <text x="480" y="265">D6 (13)</text>
+    <text x="480" y="295">D7 (14)</text>
+  </g>
+  <g stroke="#06c" stroke-width="2">
+    <line x1="240" y1="140" x2="470" y2="140"/>
+    <line x1="240" y1="170" x2="470" y2="170"/>
+    <line x1="240" y1="200" x2="470" y2="200"/>
+    <line x1="240" y1="230" x2="470" y2="230"/>
+    <line x1="240" y1="260" x2="470" y2="260"/>
+    <line x1="240" y1="290" x2="470" y2="290"/>
+  </g>
+  <g font-size="13">
+    <text x="720" y="135" fill="#000">VSS (1) -> GND</text>
+    <text x="720" y="157" fill="#c00">VDD (2) -> 5V</text>
+    <text x="720" y="179" fill="#e68a00">V0  (3) -> 10k pot wiper</text>
+    <text x="740" y="197" fill="#555">(pot ends: 5V and GND)</text>
+    <text x="720" y="219" fill="#000">RW  (5) -> GND (write only)</text>
+    <text x="720" y="241" fill="#c00">A   (15) -> 220R -> 5V</text>
+    <text x="720" y="263" fill="#000">K   (16) -> GND</text>
+    <text x="720" y="290" fill="#555">D0-D3 not connected</text>
+  </g>
+
+  <!-- MPU6050 -->
+  <rect x="470" y="365" width="230" height="90" rx="8" fill="#f3e6f7" stroke="#223" stroke-width="2"/>
+  <text x="640" y="415" text-anchor="middle" font-size="16" font-weight="bold">MPU6050</text>
+  <g font-weight="bold">
+    <text x="480" y="395">SDA</text>
+    <text x="480" y="425">SCL</text>
+  </g>
+  <line x1="240" y1="390" x2="470" y2="390" stroke="#090" stroke-width="2"/>
+  <line x1="240" y1="420" x2="470" y2="420" stroke="#090" stroke-width="2"/>
+  <g font-size="13">
+    <text x="720" y="390" fill="#c00">VCC -> 3V3</text>
+    <text x="720" y="412" fill="#000">GND -> GND</text>
+    <text x="720" y="434" fill="#555">handheld: 4 long wires,</text>
+    <text x="720" y="452" fill="#555">held like a volleyball hand</text>
+  </g>
+
+  <!-- HC-SR04 with ECHO divider -->
+  <rect x="640" y="495" width="190" height="90" rx="8" fill="#e6f0f7" stroke="#223" stroke-width="2"/>
+  <text x="735" y="575" text-anchor="middle" font-size="16" font-weight="bold">HC-SR04</text>
+  <g font-weight="bold">
+    <text x="650" y="525">TRIG</text>
+    <text x="650" y="555">ECHO (5V!)</text>
+  </g>
+  <line x1="240" y1="520" x2="640" y2="520" stroke="#06c" stroke-width="2"/>
+  <line x1="240" y1="550" x2="430" y2="550" stroke="#06c" stroke-width="2"/>
+  <rect x="430" y="540" width="70" height="20" fill="#fff" stroke="#223" stroke-width="2"/>
+  <text x="465" y="555" text-anchor="middle" font-size="12">1k</text>
+  <line x1="500" y1="550" x2="640" y2="550" stroke="#06c" stroke-width="2"/>
+  <line x1="400" y1="550" x2="400" y2="575" stroke="#06c" stroke-width="2"/>
+  <circle cx="400" cy="550" r="4" fill="#06c"/>
+  <rect x="390" y="575" width="20" height="45" fill="#fff" stroke="#223" stroke-width="2"/>
+  <text x="418" y="602" font-size="12">2k</text>
+  <line x1="400" y1="620" x2="400" y2="632" stroke="#000" stroke-width="2"/>
+  <text x="400" y="646" text-anchor="middle" font-size="12">GND</text>
+  <text x="300" y="575" font-size="12" fill="#555">5V -> 3.3V</text>
+  <g font-size="13">
+    <text x="850" y="525" fill="#c00">VCC -> 5V (VIN)</text>
+    <text x="850" y="547" fill="#000">GND -> GND</text>
+    <text x="850" y="569" fill="#555">facing right, hand</text>
+    <text x="850" y="587" fill="#555">moves 6..34 cm</text>
+  </g>
+
+  <!-- Photoresistor divider -->
+  <text x="300" y="655" font-size="12" fill="#555">ADC1_CH6</text>
+  <line x1="240" y1="660" x2="560" y2="660" stroke="#e68a00" stroke-width="2"/>
+  <circle cx="560" cy="660" r="4" fill="#e68a00"/>
+  <line x1="560" y1="660" x2="600" y2="660" stroke="#e68a00" stroke-width="2"/>
+  <rect x="600" y="645" width="70" height="30" rx="14" fill="#fff8d6" stroke="#223" stroke-width="2"/>
+  <text x="635" y="665" text-anchor="middle" font-size="12" font-weight="bold">LDR</text>
+  <line x1="670" y1="660" x2="720" y2="660" stroke="#c00" stroke-width="2"/>
+  <text x="726" y="665" fill="#c00" font-weight="bold">3V3</text>
+  <line x1="560" y1="660" x2="560" y2="690" stroke="#e68a00" stroke-width="2"/>
+  <rect x="550" y="690" width="20" height="40" fill="#fff" stroke="#223" stroke-width="2"/>
+  <text x="578" y="715" font-size="12">10k</text>
+  <line x1="560" y1="730" x2="560" y2="742" stroke="#000" stroke-width="2"/>
+  <text x="560" y="756" text-anchor="middle" font-size="12">GND</text>
+  <text x="780" y="655" font-size="13" fill="#555">covered = darker = lower voltage</text>
+  <text x="780" y="675" font-size="13" fill="#555">-> BLOCK at the net</text>
+
+  <!-- Joystick -->
+  <rect x="640" y="745" width="190" height="70" rx="8" fill="#f3f0e6" stroke="#223" stroke-width="2"/>
+  <text x="790" y="785" text-anchor="middle" font-size="16" font-weight="bold">Joystick</text>
+  <g font-weight="bold">
+    <text x="650" y="770">VRx</text>
+    <text x="650" y="800">SW</text>
+  </g>
+  <line x1="240" y1="760" x2="640" y2="760" stroke="#e68a00" stroke-width="2"/>
+  <line x1="240" y1="790" x2="640" y2="790" stroke="#06c" stroke-width="2"/>
+  <text x="300" y="784" font-size="12" fill="#06c">internal pull-up</text>
+  <g font-size="13">
+    <text x="850" y="770" fill="#c00">+5V pin -> 3V3 (!)</text>
+    <text x="850" y="792" fill="#000">GND -> GND</text>
+    <text x="850" y="812" fill="#555">VRy not used</text>
+  </g>
+
+  <!-- Buzzer -->
+  <line x1="240" y1="880" x2="430" y2="880" stroke="#909" stroke-width="2"/>
+  <rect x="430" y="870" width="70" height="20" fill="#fff" stroke="#223" stroke-width="2"/>
+  <text x="465" y="885" text-anchor="middle" font-size="12">100R</text>
+  <line x1="500" y1="880" x2="640" y2="880" stroke="#909" stroke-width="2"/>
+  <circle cx="680" cy="880" r="38" fill="#333" stroke="#223" stroke-width="2"/>
+  <text x="680" y="876" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">passive</text>
+  <text x="680" y="892" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">buzzer</text>
+  <text x="648" y="870" fill="#fff" font-size="12">+</text>
+  <line x1="718" y1="880" x2="770" y2="880" stroke="#000" stroke-width="2"/>
+  <text x="776" y="885" font-weight="bold">GND</text>
+  <text x="300" y="874" font-size="12" fill="#909">LEDC PWM</text>
+</svg>
